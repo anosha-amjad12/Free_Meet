@@ -1,0 +1,14 @@
+-- This project now uses MongoDB instead of PostgreSQL.
+-- No SQL schema is needed.
+--
+-- MongoDB collections are created automatically:
+--   - meetings: stores meeting docs with embedded transcript segments
+--   - subscriptions: stores user subscription tiers
+--
+-- Indexes are created automatically on server startup via database.py:
+--   - meetings.user_id
+--   - meetings.(user_id + created_at) compound index
+--   - meetings.segments.text (text index for full-text search)
+--   - subscriptions.user_id (unique)
+--
+-- To seed test data, use: python database/seed_mongo.py

@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+websockets
+faster-whisper
+torch
+numpy
+stripe>=10.0.0
+python-dotenv>=1.0.0

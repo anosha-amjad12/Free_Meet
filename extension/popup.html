@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { width: 340px; font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #202124; }
+    .hdr { background: linear-gradient(135deg,#2563eb,#1d4ed8); color:#fff; padding:16px; text-align:center; }
+    .hdr h1 { font-size:15px; font-weight:600; }
+    .hdr p  { font-size:11px; opacity:.8; margin-top:4px; }
+    .body   { padding:14px; }
+    .card   { background:#fff; border-radius:8px; padding:12px; border:1px solid #e2e8f0;
+              font-size: 12px; margin-bottom: 10px; }
+    .card.ok { color:#065f46; background:#d1fae5; border-color: #a7f3d0; }
+    .card.err { color:#991b1b; background:#fee2e2; border-color: #fca5a5; }
+    .section { margin-top: 14px; }
+    .section-label { font-size: 11px; font-weight: 600; color: #475569;
+                     text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    input[type="text"] { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1;
+                         border-radius: 6px; font-size: 12px; font-family: Consolas, monospace; }
+    input[type="text"]:focus { outline: none; border-color: #2563eb; }
+    .url-row { display: flex; gap: 6px; margin-top: 4px; }
+    .url-row input { flex: 1; }
+    button { padding: 8px 14px; border: none; border-radius: 6px; font-size: 12px;
+             font-weight: 600; cursor: pointer; transition: background 0.15s; }
+    button.primary { background: #2563eb; color: #fff; }
+    button.primary:hover { background: #1d4ed8; }
+    button.secondary { background: #e2e8f0; color: #334155; }
+    button.secondary:hover { background: #cbd5e1; }
+    .mode-tabs { display: flex; gap: 4px; margin-bottom: 10px; background: #e2e8f0;
+                 padding: 3px; border-radius: 6px; }
+    .mode-tab { flex: 1; text-align: center; padding: 6px 8px; font-size: 11px;
+                font-weight: 600; color: #475569; cursor: pointer; border-radius: 4px;
+                background: transparent; }
+    .mode-tab.active { background: #fff; color: #2563eb;
+                       box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    .hint { font-size: 10px; color: #64748b; margin-top: 4px; line-height: 1.4; }
+    .info { font-size: 11px; color: #64748b; margin-top: 10px; line-height: 1.5; }
+    code { background: #e2e8f0; padding: 1px 4px; border-radius: 3px; font-size: 10px;
+           font-family: Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <h1>FreeMeet Transcriber</h1>
+    <p>Real-time speech translation</p>
+  </div>
+  <div class="body">
+
+    <div class="section-label">Backend Mode</div>
+    <div class="mode-tabs">
+      <div class="mode-tab active" data-mode="local">Local</div>
+      <div class="mode-tab" data-mode="cloud">Cloud</div>
+    </div>
+
+    <div class="section-label">Backend URL</div>
+    <div class="url-row">
+      <input type="text" id="backend-url" placeholder="ws://localhost:8000"/>
+      <button id="test-btn" class="secondary">Test</button>
+    </div>
+    <div class="hint" id="url-hint">
+      Local: <code>ws://localhost:8000</code><br>
+      Cloud: <code>wss://your-app.railway.app</code>
+    </div>
+
+    <div class="section" style="display:flex; gap:8px;">
+      <button id="save-btn" class="primary" style="flex:1;">Save</button>
+      <button id="reset-btn" class="secondary">Reset</button>
+    </div>
+
+    <div class="section">
+      <div class="section-label">License Key (optional)</div>
+      <div class="url-row">
+        <input type="text" id="license-key" placeholder="FM-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false"/>
+        <button id="verify-license-btn" class="secondary">Verify</button>
+      </div>
+      <div class="hint">
+        Required for Pro / cloud backend. <a href="#" id="get-pro-link" style="color:#2563eb">Get a license →</a>
+      </div>
+      <div class="card" id="license-status" style="display:none; margin-top:6px;"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-label">Status</div>
+      <div class="card" id="status">Checking backend…</div>
+    </div>
+
+    <div class="info">
+      Open a <b>Google Meet</b> call and click the mic icon (bottom-right) to start.<br><br>
+      <b>Cloud mode:</b> deploy the backend to Railway/Render/Fly.io and paste the <code>wss://</code> URL above.
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
